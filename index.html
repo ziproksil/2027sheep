@@ -55,7 +55,7 @@ const h0=card.offsetHeight,s=Math.min(1.6,innerWidth*.94/h0,$('#stage').offsetHe
 [[-.03,-.14,-8],[.04,.11,6],[0,0,-2]].forEach(([dx,dy,r],i)=>setTimeout(()=>{if(id!==run)return;
 const m=new Image();m.src=src;m.alt='';Object.assign(m.style,{width:W+'px',height:H+'px',margin:`${-H/2}px 0 0 ${-W/2}px`});
 const end=`translate(${dx*W}px,${dy*H}px) rotate(${r}deg)`;m.style.transform=end;m.dataset.end=end;$('#pile').append(m);
-const an=m.animate([{opacity:0,transform:`translate(${dx*W}px,${dy*H-160}px) rotate(${r*2}deg) scale(1.08)`},{opacity:1,offset:.3,transform:`translate(${(dx*W)*.6}px,${dy*H-40}px) rotate(${r*.5}deg)`},{opacity:1,transform:end}],{duration:1900,easing:'cubic-bezier(.33,.1,.45,1)'});if(i===2&&msg)an.finished.then(()=>{if(id===run&&!flipped)setTimeout(()=>{if(id===run&&!flipped)flip(true)},1000)})},900+i*750))}
+m.animate([{opacity:0,transform:`translate(${dx*W}px,${dy*H-160}px) rotate(${r*2}deg) scale(1.08)`},{opacity:1,offset:.3,transform:`translate(${(dx*W)*.6}px,${dy*H-40}px) rotate(${r*.5}deg)`},{opacity:1,transform:end}],{duration:1900,easing:'cubic-bezier(.33,.1,.45,1)'});},900+i*750))}
 function flip(v){clearPile();flipped=v;pose()}
 function discover(){
 const cands=[...$('#pile').children];if(!cands.length)return false;
