@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 양하장</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 양하장</title><meta property="og:title" content="2027년 양하장이 왔어요!"><meta property="og:description" content="메시지를 확인해보세요.">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Noto+Sans+KR:wght@700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#3a3a3a;color:#ed2b33;font:16px 'Gowun Batang',serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100dvh;overflow-x:hidden}
@@ -32,7 +32,9 @@ button{font:inherit;color:inherit;background:none;border:1px solid;padding:8px 1
 <dialog id="out"><img alt="완성한 연하장"><p>저장이 안 되면 이미지를 길게 눌러 주세요.</p><button id="send">링크 공유하기</button><button id="close">닫기</button></dialog>
 <script>
 const $=s=>document.querySelector(s),card=$('#card'),c=$('#back'),x=c.getContext('2d'),t=$('#t'),img=new Image();
-let flipped=false,msg=(new URLSearchParams(location.search).get('m')||'').slice(0,60),file;
+function encodeMsg(s){const b=new TextEncoder().encode(s);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decodeMsg(p){try{let v=p.replace(/-/g,'+').replace(/_/g,'/');while(v.length%4)v+='=';const bin=atob(v);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))).slice(0,60)}catch(e){return ''}}
+let flipped=false,msg=decodeMsg(new URLSearchParams(location.search).get('m')||''),file;
 function pose(){let h=card.offsetHeight,s=Math.min(1.6,innerWidth*.94/h,$('#stage').offsetHeight*.9/card.offsetWidth);
 if(away&&!flipped)s*=.72;
 card.style.transform=flipped?'rotate(0deg) scale(1) rotateY(180deg)':`rotate(-90deg) scale(${s}) rotateY(0deg)`}
@@ -54,12 +56,12 @@ const end=`translate(${dx*W}px,${dy*H}px) rotate(${r}deg)`;m.style.transform=end
 m.animate([{opacity:0,transform:`translate(${dx*W}px,${dy*H-160}px) rotate(${r*2}deg) scale(1.08)`},{opacity:1,offset:.3,transform:`translate(${(dx*W)*.6}px,${dy*H-40}px) rotate(${r*.5}deg)`},{opacity:1,transform:end}],{duration:1900,easing:'cubic-bezier(.33,.1,.45,1)'})},900+i*750))}
 function flip(v){clearPile();flipped=v;pose()}
 $('#flip').onclick=()=>flip(!flipped);
-$('#write').onclick=()=>{t.value=msg;t.oninput();$('#dlg').showModal()};
+$('#write').onclick=()=>{t.value='';t.oninput();$('#dlg').showModal()};
 t.oninput=()=>{x.font=F+",sans-serif";while(t.value&&lines(t.value).length>5)t.value=t.value.slice(0,-1);$('#n').textContent=t.value.length+' / 60자'};
 $('#no').onclick=()=>$('#dlg').close();
 $('#ok').onclick=()=>{msg=t.value.trim();$('#dlg').close();draw();flip(true)};
 $('#save').onclick=async()=>{await draw();c.toBlob(b=>{file=new File([b],'2027-card.png',{type:'image/png'});const r=new FileReader();r.onload=()=>{$('#out img').src=r.result;$('#out').showModal()};r.readAsDataURL(b)})};
-$('#send').onclick=async()=>{const u=location.origin+location.pathname+(msg?'?m='+encodeURIComponent(msg):'');if(navigator.share){try{await navigator.share({title:'2027 새해 인사',text:msg||'2027 새해 인사',url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);alert('링크를 복사했어요')}catch(e){prompt('이 링크를 복사해 보내세요',u)}}};
+$('#send').onclick=async()=>{const u=location.origin+location.pathname+(msg?'?m='+encodeMsg(msg):'');if(navigator.share){try{await navigator.share({title:'2027년 양하장이 왔어요!',text:'2027년 양하장이 왔어요! 메시지를 확인해보세요.',url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);alert('링크를 복사했어요')}catch(e){prompt('이 링크를 복사해 보내세요',u)}}};
 $('#close').onclick=()=>$('#out').close();
 addEventListener('resize',pose);
 const ls=[...document.querySelectorAll('.l')];
